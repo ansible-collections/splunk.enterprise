@@ -1782,3 +1782,17 @@ def test_main_upgrade_with_forwarders_and_deploy_remove():
     assert mocked_manage.call_count == 2
     mocked_remove.assert_called_once()
     assert module.exit_json_called is True
+
+
+@pytest.mark.parametrize(
+    ("installed", "requested", "expected"),
+    [
+        ("9.10.0", "9.9.99", True),
+        ("9.9.99", "9.10.0", False),
+        ("9.1.10", "9.1.9", True),
+        ("9.1.9", "9.1.10", False),
+    ],
+)
+def test_check_if_downgrade_multi_digit_versions(installed, requested, expected):
+    """Compare numeric version parts with more than one digit."""
+    assert check_if_downgrade(installed, requested) is expected
