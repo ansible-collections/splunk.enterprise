@@ -22,7 +22,6 @@ build_ignore:
   - .flake8
   - .github/
   - .gitignore
-  - .pre-commit-config.yaml
   - .prettierignore
   - .vscode/
   - .yamllint
