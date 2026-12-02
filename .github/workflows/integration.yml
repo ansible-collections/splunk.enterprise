@@ -2,7 +2,7 @@
 name: "Integration Tests"
 
 concurrency:
-  group: ${{ github.actor == 'pre-commit-ci[bot]' && format('integration-bot-{0}', github.run_id) || 'integration' }}
+  group: integration
   cancel-in-progress: true
 
 on:
@@ -34,7 +34,6 @@ jobs:
           github.event_name == 'workflow_dispatch' && 'eco-splunk-daily' ||
           'eco-splunk-protected'
         }}
-    if: github.actor != 'pre-commit-ci[bot]'
     strategy:
       fail-fast: false
       matrix:
